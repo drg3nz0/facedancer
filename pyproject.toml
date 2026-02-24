@@ -29,6 +29,7 @@ classifiers = [
 ]
 
 dependencies = [
+    "typing-extensions",
     "pyusb",
     "pyserial",
     "prompt-toolkit",

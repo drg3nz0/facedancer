@@ -7,14 +7,15 @@ import inspect
 
 from abc         import ABCMeta, abstractmethod
 from dataclasses import dataclass, is_dataclass, field, fields
+from typing_extensions import Format, get_annotations
 
 
 class DescribableMeta(ABCMeta):
     """ Metaclass for USBDescribable subclasses. """
     def __new__(cls, name, bases, classdict):
-        annotations = classdict.setdefault('__annotations__', {})
         for base in bases:
             if is_dataclass(base):
+                annotations = get_annotations(base, format=Format.FORWARDREF)
                 for field in fields(base):
                     if field.name in classdict:
                         if field.name not in annotations:
